@@ -1,0 +1,7 @@
+services:
+  git-secret:
+    build: .
+    ports:
+      - "9418:9418"
+    environment:
+      - FLAG=CIEL{git_n_oublie_jamais}
