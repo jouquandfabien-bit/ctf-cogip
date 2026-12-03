@@ -1,0 +1,30 @@
+services:
+  db:
+    image: mariadb:11
+    environment:
+      - MARIADB_ROOT_PASSWORD=root_password
+      - MARIADB_DATABASE=ctf
+      - MARIADB_USER=ctf
+      - MARIADB_PASSWORD=ctf_password
+    volumes:
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    networks:
+      - reseau_ctf
+
+  web:
+    build: ./web
+    ports:
+      - "5000:5000"
+    environment:
+      - DB_HOST=db
+      - DB_USER=ctf
+      - DB_PASSWORD=ctf_password
+      - DB_NAME=ctf
+    depends_on:
+      - db
+    networks:
+      - reseau_ctf
+
+networks:
+  reseau_ctf:
+    driver: bridge
