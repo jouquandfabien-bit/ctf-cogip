@@ -1,0 +1,7 @@
+services:
+  hidden-file:
+    build: .
+    ports:
+      - "2222:22"
+    environment:
+      - FLAG=CIEL{find_et_grep_sont_vos_amis}
